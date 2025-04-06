@@ -111,3 +111,32 @@
   border: 1px solid black;
   cursor: pointer;
 }
+
+.toast-container {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+}
+
+.toast {
+  background-color: #333;
+  color: white;
+  padding: 10px;
+  margin: 5px;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.toast.info {
+  background-color: #4CAF50; /* Green for strong */
+}
+
+.toast.warning {
+  background-color: #FF9800; /* Yellow for average */
+}
+
+.toast.error {
+  background-color: #f44336; /* Red for weak */
+}
