@@ -13,6 +13,7 @@ import Playground from './pages/Playground';
 import DynamicForm from './pages/DynamicForm';
 import ToastContexProvider from './contexts/ToastContexProvider';
 import PasswordChecker from './pages/PasswordChecker';
+import Wordle from './pages/Wordle';
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
             <Route exact path='/playground' element={<Playground />}></Route>
             <Route exact path='/dynamic-form' element={<DynamicForm />}></Route>
             <Route exact path='/password-checker' element={<PasswordChecker />}></Route>
+            <Route exact path='/wordle' element={<Wordle />}></Route>
           </Routes>
         </BrowserRouter>
       </div>

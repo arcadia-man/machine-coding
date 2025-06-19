@@ -1,0 +1,91 @@
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 40px auto;
+  padding: 20px;
+  width: fit-content;
+  background-color: #f3f4f6;
+  border: 2px solid #d1d5db;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.words {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  justify-content: center;
+}
+
+.letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #d1d5db;
+  border-radius: 6px;
+  background-color: white;
+  color: #111827;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Optional: Colors for evaluation */
+.letter.correct {
+  background-color: #34d399; /* Green */
+  color: white;
+  border-color: #34d399;
+}
+.letter.misplaced {
+  background-color: #facc15; /* Yellow */
+  color: white;
+  border-color: #facc15;
+}
+.letter.wrong {
+  background-color: #9ca3af; /* Gray */
+  color: white;
+  border-color: #9ca3af;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.controls input[type="text"] {
+  padding: 10px 14px;
+  font-size: 16px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  width: 160px;
+  transition: border-color 0.2s ease;
+  background-color: #ffffff;
+}
+
+.controls input[type="text"]:focus {
+  border-color: #3b82f6; /* blue border on focus */
+}
+
+.controls button {
+  padding: 10px 16px;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.controls button:hover {
+  background-color: #2563eb;
+}
