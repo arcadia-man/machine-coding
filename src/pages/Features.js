@@ -13,7 +13,10 @@ const Features = () => {
       <a href='/playground'>Play ground</a>
       <a href='/dynamic-form'>Dynamic Form</a>
       <a href='/password-checker'>Password Checker </a>
-      <a href='/wordle'>Wordle</a>
+      <a href='/otpui'>OtpUi</a>
+      <a href='/chip'>Chip Set</a>
+      <a href='/redux-counter'>Counter redux</a>
+      <a href='/tab-form'>Tab Form</a>
     </div>
   )
 }
