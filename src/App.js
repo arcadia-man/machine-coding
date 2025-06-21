@@ -14,6 +14,10 @@ import DynamicForm from './pages/DynamicForm';
 import ToastContexProvider from './contexts/ToastContexProvider';
 import PasswordChecker from './pages/PasswordChecker';
 import Wordle from './pages/Wordle';
+import OtpUi from './pages/OtpUi';
+import Chips from './pages/Chips';
+import CounterRedux from './pages/CounterRedux';
+import TabForm from './pages/TabForm';
 
 function App() {
   return (
@@ -36,6 +40,10 @@ function App() {
             <Route exact path='/dynamic-form' element={<DynamicForm />}></Route>
             <Route exact path='/password-checker' element={<PasswordChecker />}></Route>
             <Route exact path='/wordle' element={<Wordle />}></Route>
+            <Route exact path='/otpui' element={<OtpUi />}></Route>
+            <Route exact path='/chip' element={<Chips />}></Route>
+            <Route exact path='/redux-counter' element={<CounterRedux />}></Route>
+            <Route exact path='/tab-form' element={<TabForm />}></Route>
           </Routes>
         </BrowserRouter>
       </div>
