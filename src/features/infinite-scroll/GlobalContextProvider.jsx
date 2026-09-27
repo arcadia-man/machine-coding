@@ -1,48 +1,42 @@
-import React, { createContext, useEffect, useState } from 'react'
+import React, { createContext, useCallback, useEffect, useState } from 'react'
 export const GlobalContext = createContext();
 
 
 const GlobalContextProvider = ({ children }) => {
   const [page, setpage] = useState(1);
-  const [offset, setoffset] = useState(30);
+  const [offset] = useState(30);
   const [data, setdata] = useState([]);
-  const [maxavldata, setmaxavldata] = useState(100);
+  const maxavldata = 100;
   const [loading, setloading] = useState(false);
-  const [hasMore, sethasMore] = useState(true)
+  const [hasMore, sethasMore] = useState(true);
 
-  const mockApi = async () => {
-    // if I wnat to data in array  for the first page 0 - 30
-    // start = (page-1 * 30)   
-    // end = start + offset - 1
-    // for page 1 - > 0 to 29
-    // for page 2 -> 30 to 59
-    setloading(true)
+  const mockApi = useCallback(() => {
+    setloading(true);
     setTimeout(() => {
       let start = (page - 1) * offset;
       let end = start + offset - 1;
-      let array = []
+      let array = [];
       for (let index = start; index <= end && index < maxavldata; index++) {
         array.push({
           id: index,
           value: `Value For ${index + 1} Element`
-        })
+        });
         if (maxavldata - 1 === index) {
-          console.log("Setting jhas");
-          sethasMore(prev => false)
+          sethasMore(false);
         }
       }
-      setdata(prev => ([...prev, ...array]))
-      setloading(false)
+      setdata(prev => ([...prev, ...array]));
+      setloading(false);
     }, 1000);
-  }
+  }, [page, offset]);
 
   useEffect(() => {
-    mockApi()
-  }, [page])
+    mockApi();
+  }, [mockApi]);
 
   return (
     <GlobalContext.Provider value={{
-      mockApi, setoffset, setpage, page, offset, data, loading, hasMore
+      mockApi, setpage, page, offset, data, loading, hasMore
     }}> {children}
     </GlobalContext.Provider>
   )

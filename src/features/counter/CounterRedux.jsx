@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import { decrement, increment } from '../store/slices/counter';
+import { decrement, increment } from '../../store/slices/counter';
 
 const CounterRedux = () => {
   // holds all the value

@@ -1,25 +1,22 @@
-import React, { useContext, useEffect } from 'react'
-import { GlobalContext } from '../contexts/GlobalContextProvider'
+import React, { useCallback, useContext, useEffect } from 'react'
+import { GlobalContext } from './GlobalContextProvider'
 
 const InfinteScroll = () => {
   const { data, loading, hasMore, setpage } = useContext(GlobalContext);
 
-  const handleScroll = () => {
+  const handleScroll = useCallback(() => {
     const bottom = (document.documentElement.scrollHeight - window.innerHeight - window.scrollY) < 1;
-    console.log(document.documentElement.scrollHeight, window.innerHeight, window.scrollY, bottom, hasMore, !loading)
-    console.log("scorll");
     if (bottom && hasMore && !loading) {
-      setpage(prev => prev + 1)
+      setpage(prev => prev + 1);
     }
-  }
-
+  }, [hasMore, loading, setpage]);
 
   useEffect(() => {
     window.addEventListener("scroll", handleScroll);
     return () => {
       window.removeEventListener('scroll', handleScroll);
     }
-  }, []);
+  }, [handleScroll]);
 
   return (
     <div>

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import '../style/Otp.css';
+import './Otp.css';
 const SIZE = 4;
 const OtpUi = () => {
     const [otp, setOtp] = useState(new Array(SIZE).fill(""));

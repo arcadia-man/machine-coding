@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useToast } from '../contexts/ToastContexProvider';
+import { useToast } from './ToastContexProvider';
 
 const PasswordChecker = () => {
   const [input, setinput] = useState("");

@@ -1,11 +1,12 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import ChildComponent from './ChildComponent';
 
 
 const UseMemoHook = () => {
   const [counter, setCounter] = useState(0);
   const [data, setData] = useState(true)
-  const memoizedChild = useMemo(() => <ChildComponent data={data} counter={counter} />, [data]);
+  // intentionally only re-memoize when `data` changes — counter updates are handled inside the component
+  const memoizedChild = useMemo(() => <ChildComponent data={data} counter={counter} />, [data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function handleCounter() {
     setCounter(counter + 1)

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import '../style/wordle.css'
+import './wordle.css'
 
 const WORDS = ["CRANE", "BLUSH", "FJORD", "VITAL", "SWING", "MORPH", "GLIDE", "PUNCH", "BRICK", "SHOUT"];
 

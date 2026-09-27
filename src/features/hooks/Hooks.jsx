@@ -1,7 +1,7 @@
 import React from "react";
-import UseStateHook from "../components/UseStateHook";
-import UseEffectHook from "../components/UseEffectHook";
-import UseMemoHook from "../components/UseMemoHook";
+import UseStateHook from "./UseStateHook";
+import UseEffectHook from "./UseEffectHook";
+import UseMemoHook from "./UseMemoHook";
 const Hooks = () => {
 
   return (

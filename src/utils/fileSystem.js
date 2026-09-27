@@ -34,3 +34,11 @@ export function getFormatedCurrLocData(id, data) {
   }
 }
 
+
+export function debounce (fn, delay) {
+  
+}
+
+export function throttle(fn, delay) {
+  
+}

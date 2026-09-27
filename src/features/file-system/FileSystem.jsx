@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
-import { FILE_SYSTEM } from '../constants/file-system.constant'
-import File from '../components/File'
-import { getFormatedCurrLocData } from '../utils/fileSystem';
+import { FILE_SYSTEM } from '../../constants/file-system.constant'
+import File from './File'
+import { getFormatedCurrLocData } from '../../utils/fileSystem';
 
 const FileSystem = () => {
   const [currentLocId, setCurrentLocId] = useState(1);

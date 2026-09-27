@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
-import Profile from '../components/Profile';
-import Experience from '../components/Experience';
-import { current } from '@reduxjs/toolkit';
-
-
+import Profile from './Profile';
+import Experience from './Experience';
 
 const TabForm = () => {
-  const [formComp, setFormCompData] = useState([
+  const [formComp] = useState([
     {
       name: "Profile",
       component: Profile

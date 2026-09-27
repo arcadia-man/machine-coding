@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
 const AutoSearch = () => {
   const [result, setResult] = useState([]);
@@ -6,27 +6,21 @@ const AutoSearch = () => {
   const [focus, setFocus] = useState(false);
   const [cache, setCache] = useState({});
 
-  const fetchData = async (input) => {
-    if (cache[input]) {
-      console.log(input)
-      setResult(cache[input]);
+  const fetchData = useCallback(async (query) => {
+    if (cache[query]) {
+      setResult(cache[query]);
       return;
     }
-    console.log(input)
-    const data = await fetch('https://dummyjson.com/recipes/search?q=' + input);
+    const data = await fetch('https://dummyjson.com/recipes/search?q=' + query);
     const jsonData = await data.json();
-    setResult(jsonData?.recipes)
-    setCache(pre => ({ ...pre, [input]: jsonData?.recipes }))
-  }
+    setResult(jsonData?.recipes);
+    setCache(pre => ({ ...pre, [query]: jsonData?.recipes }));
+  }, [cache]);
 
   useEffect(() => {
-
     const timer = setTimeout(() => { fetchData(input); }, 400);
-
-    return () => (
-      clearTimeout(timer)
-    )
-  }, [input])
+    return () => clearTimeout(timer);
+  }, [input, fetchData])
 
   return (
     <div>

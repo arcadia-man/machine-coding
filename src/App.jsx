@@ -1,23 +1,23 @@
 import './App.css';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import FileSystem from './pages/FileSystem';
-import Features from './pages/Features';
-import AutoSearch from './pages/AutoSearch';
-import TicTacToe from './pages/TicTacToe';
-import Todo from './pages/Todo';
-import Counter from './pages/Counter';
-import Hooks from './pages/Hooks';
-import GlobalContextProvider from './contexts/GlobalContextProvider';
-import InfinteScroll from './pages/InfinteScroll';
-import Playground from './pages/Playground';
-import DynamicForm from './pages/DynamicForm';
-import ToastContexProvider from './contexts/ToastContexProvider';
-import PasswordChecker from './pages/PasswordChecker';
-import Wordle from './pages/Wordle';
-import OtpUi from './pages/OtpUi';
-import Chips from './pages/Chips';
-import CounterRedux from './pages/CounterRedux';
-import TabForm from './pages/TabForm';
+import FileSystem from './features/file-system/FileSystem';
+import Features from './features/home/Features';
+import AutoSearch from './features/auto-search/AutoSearch';
+import TicTacToe from './features/tictactoe/TicTacToe';
+import Todo from './features/todo/Todo';
+import Counter from './features/counter/Counter';
+import Hooks from './features/hooks/Hooks';
+import GlobalContextProvider from './features/infinite-scroll/GlobalContextProvider';
+import InfinteScroll from './features/infinite-scroll/InfinteScroll';
+import Playground from './features/infinite-scroll/Playground';
+import DynamicForm from './features/dynamic-form/DynamicForm';
+import ToastContexProvider from './features/password-checker/ToastContexProvider';
+import PasswordChecker from './features/password-checker/PasswordChecker';
+import Wordle from './features/wordle/Wordle';
+import OtpUi from './features/otp-ui/OtpUi';
+import Chips from './features/chips/Chips';
+import CounterRedux from './features/counter/CounterRedux';
+import TabForm from './features/tab-form/TabForm';
 
 function App() {
   return (
